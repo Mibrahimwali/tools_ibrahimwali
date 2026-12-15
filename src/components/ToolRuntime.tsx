@@ -1,3 +1,5 @@
+import { countryForTool } from "../data/countries";
+import TaxCalculator from "./tax/TaxCalculator";
 import QrCodeGeneratorTool from "./tools/QrCodeGeneratorTool";
 import AiPromptTool from "./tools/AiPromptTool";
 import ImageTool from "./ImageTool";
@@ -6,6 +8,7 @@ import ExtraTool from "./ExtraTool";
 import AdditionalTool from "./AdditionalTool";
 import { isAiPromptSlug } from "../data/ai-prompts";
 export default function ToolRuntime({ slug }: { slug: string }) {
+  if (countryForTool(slug)) return <TaxCalculator slug={slug} />;
   if (isAiPromptSlug(slug)) return <AiPromptTool slug={slug} />;
   if (
     [

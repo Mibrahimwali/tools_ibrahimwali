@@ -1,6 +1,8 @@
 import { TOOLS, TOOL_CATEGORIES } from "./tools";
 import { GUIDES } from "./guides";
 import { AI_PROMPT_TOOLS } from "./ai-prompts";
+import { REVIEWED } from "./countries";
+import { BUSINESS_PAGES } from "./business";
 export const CONTENT_DATE = "2026-12-10";
 const toolCount = TOOLS.length;
 const aiCount = AI_PROMPT_TOOLS.length;
@@ -35,6 +37,7 @@ export const PAGES = [
     description:
       "How Ibrahim Tools handles files, text, AI prompt placeholders, external assistant links, favorites, and browser storage. Optional consent-based analytics and clear privacy controls.",
   },
+  ...BUSINESS_PAGES,
   ...Object.entries(TOOL_CATEGORIES).map(([slug, c]) => ({
     path: `/category/${slug}`,
     title: `Free ${c.label} | Ibrahim Tools`,
@@ -59,4 +62,12 @@ export const PAGES = [
 ];
 export function pageFor(path: string) {
   return PAGES.find((p) => p.path === path);
+}
+
+export function pageDate(path: string) {
+  return path.startsWith("/start-business/") ||
+    path === "/category/tax" ||
+    path.includes("-tax-calculator")
+    ? REVIEWED
+    : CONTENT_DATE;
 }

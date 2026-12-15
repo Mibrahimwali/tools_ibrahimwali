@@ -12,7 +12,9 @@
     "test": "vitest run",
     "test:browser": "node scripts/browser-check.mjs",
     "og:render": "node scripts/render-og.mjs",
-    "test:analytics": "node scripts/analytics-check.mjs"
+    "test:analytics": "node scripts/analytics-check.mjs",
+    "test:tax:browser": "node scripts/tax-browser-check.mjs",
+    "check:tax:sources": "node scripts/check-tax-sources.mjs"
   },
   "dependencies": {
     "@fontsource/dm-mono": "^5.3.0",

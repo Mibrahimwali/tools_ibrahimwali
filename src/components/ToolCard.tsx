@@ -12,6 +12,7 @@ import {
 import { TOOL_CATEGORIES, type ToolDefinition } from "../data/tools";
 import { audienceLabel } from "../data/ai-prompts";
 const icons = {
+  tax: Calculator,
   ai: Sparkles,
   image: Image,
   text: Type,

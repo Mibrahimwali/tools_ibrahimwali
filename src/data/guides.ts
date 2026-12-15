@@ -1,3 +1,4 @@
+import { taxGuide } from "./tax-tools";
 import { TOOLS, type ToolDefinition } from "./tools";
 import { EXTRA_DETAILS } from "./extra-tools";
 import { AI_PROMPT_NOTES } from "./ai-prompts";
@@ -180,6 +181,8 @@ const extraNotes: Record<string, [string, string, string]> = {
   ],
 };
 function createGuide(tool: ToolDefinition): Guide {
+  const countryGuide = taxGuide(tool.slug);
+  if (countryGuide) return countryGuide;
   const old = notes[tool.slug] || AI_PROMPT_NOTES[tool.slug];
   const extra = extraNotes[tool.slug];
   if (!old && !extra) throw new Error(`Missing editorial guide: ${tool.slug}`);

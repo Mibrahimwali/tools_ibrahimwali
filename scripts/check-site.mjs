@@ -2,7 +2,13 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
-import { PAGES, TOOLS, GUIDES } from "../.ssr/entry-server.js";
+import {
+  PAGES,
+  TOOLS,
+  GUIDES,
+  COUNTRIES,
+  REVIEWED,
+} from "../.ssr/entry-server.js";
 const dist = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   "../dist",
@@ -117,3 +123,63 @@ for (const p of PAGES) {
     "Missing denied consent default on " + p.path,
   );
 }
+
+// Country content must remain useful in the first response and AI-readable companions.
+for (const c of COUNTRIES) {
+  for (const slug of [
+    `${c.slug}-income-tax-calculator`,
+    `${c.slug}-sales-tax-calculator`,
+  ]) {
+    const html = fs.readFileSync(path.join(dist, `${slug}.html`), "utf8");
+    assert(
+      html.includes(c.incomeSource.url.replaceAll("&", "&amp;")) ||
+        html.includes(c.salesSource.url.replaceAll("&", "&amp;")),
+      `${slug}: static source missing`,
+    );
+    const md = fs.readFileSync(path.join(dist, `${slug}.md`), "utf8");
+    assert(
+      md.includes("## Published rate schedules") && md.includes(c.year),
+      `${slug}: rate documentation missing`,
+    );
+    const guide = fs.readFileSync(
+      path.join(dist, `blog/${slug}-guide.html`),
+      "utf8",
+    );
+    assert(
+      new RegExp(`datetime="${REVIEWED}"`, "i").test(guide),
+      `${slug}: visible date mismatch`,
+    );
+    assert(
+      guide.includes(`article:published_time" content="${REVIEWED}"`),
+      `${slug}: article date mismatch`,
+    );
+  }
+  const business = fs.readFileSync(
+    path.join(dist, `start-business/${c.slug}.html`),
+    "utf8",
+  );
+  assert(
+    business.includes("Legal and regulatory resources"),
+    `${c.slug}: official legal links missing`,
+  );
+  assert(
+    fs
+      .readFileSync(path.join(dist, `start-business/${c.slug}.md`), "utf8")
+      .includes("Official legal and regulatory resources"),
+  );
+}
+const countryHub = fs.readFileSync(
+  path.join(dist, "category/tax.html"),
+  "utf8",
+);
+const countryGraph = JSON.parse(
+  countryHub.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1],
+);
+assert.equal(
+  countryGraph["@graph"].find((x) => x["@type"] === "ItemList").itemListElement
+    .length,
+  COUNTRIES.length * 3,
+);
+console.log(
+  "Country sources, tax-year documentation, article dates, legal links, Markdown and complete hub schema verified.",
+);

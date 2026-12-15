@@ -3,7 +3,7 @@
 
   <h1>Ibrahim Tools</h1>
 
-  <p><strong>Free online tools for images, text, developers, SEO, and AI prompts.</strong></p>
+  <p><strong>Free online tools for images, text, developers, SEO, AI prompts, and country tax calculations.</strong></p>
   <p>Less busywork. More building.</p>
 
   <p>
@@ -15,7 +15,7 @@
     <a href="https://ibrahimwali.com">Meet the developer</a>
   </p>
 
-  <p><strong>125+ tools · 98 AI prompts · Practical guides · No signup · Local processing</strong></p>
+  <p><strong>169 tools · 98 AI prompts · 20 countries · Practical guides · No signup · Local processing</strong></p>
 </div>
 
 ![Ibrahim Tools — Less busywork. More building. Free tools for images, text, code, and SEO.](public/og-image.png)
@@ -42,7 +42,24 @@ This is an independently deployable React and TypeScript project. It includes it
 
 All tools below have an interactive workspace, FAQs, and a linked guide. The links use the configured production domain and become available when the site is deployed there.
 
-### AI Prompts (62)
+### Country tax calculators & business guides
+
+Browse the [Tax & Business country directory](https://tools.ibrahimwali.com/category/tax). Each of 20 jurisdictions has an income-tax calculator, a sales-tax/VAT/GST calculator, and a business-starting guide. All 40 calculators also have a worked-example blog guide and FAQs.
+
+| Resource              | Example route                                                                                                         | What it does                                                                                                                  |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Income tax            | [`/pakistan-income-tax-calculator`](https://tools.ibrahimwali.com/pakistan-income-tax-calculator)                     | Applies the stated taxable-income schedule and shows annual tax, monthly average, effective rate and calculation adjustments. |
+| Sales tax / VAT / GST | [`/canada-sales-tax-calculator`](https://tools.ibrahimwali.com/canada-sales-tax-calculator)                           | Adds or removes tax, offers jurisdiction-specific presets and supports a verified custom rate.                                |
+| Starting a business   | [`/start-business/singapore`](https://tools.ibrahimwali.com/start-business/singapore)                                 | Covers the main registration route, relevant authorities, legal frameworks, documents and official resources.                 |
+| Calculator guide      | [`/blog/germany-income-tax-calculator-guide`](https://tools.ibrahimwali.com/blog/germany-income-tax-calculator-guide) | Explains the input basis, calculation example and model boundaries.                                                           |
+
+**Coverage:** United States, United Kingdom, Canada, Australia, Germany, France, India, Pakistan, United Arab Emirates, Saudi Arabia, Singapore, Japan, New Zealand, Ireland, South Africa, Netherlands, Spain, Italy, Malaysia and China. These are 20 selected major jurisdictions, not an economic ranking.
+
+**Scope matters:** income inputs are annual taxable/chargeable income after eligible deductions, except the explicitly labeled UAE/Saudi salary models. These are scoped estimates, not universal take-home-pay calculators. US and Canadian estimates are federal-only; Spain models the state component before the personal minimum. Historical periods are labeled rather than presented as verified current-year law. Business guides identify key frameworks, not every law or sector permission. Read [tax reference and maintenance notes](TAX-REFERENCE-NOTES.md) before updating rates.
+
+The current theme, keyboard labels, focus styles, privacy masking and consent controls apply to these pages. Tax inputs are not persisted or embedded in URLs. Business checklists are kept in memory only. All pages have static HTML content, canonical URLs, structured data, sitemap entries and Markdown companions for human and AI discovery; discoverability does not guarantee indexing or AI citations.
+
+### AI Prompts (98)
 
 Browse the full set at **[AI Prompts](https://tools.ibrahimwali.com/category/ai)**. Highlights:
 
@@ -336,3 +353,14 @@ For feedback, include the tool name, your browser, what you expected, and what h
   <strong>Useful things. A little less friction.</strong><br />
   <sub>Built by Muhammad Ibrahim · Free browser tools for everyday work.</sub>
 </div>
+
+### Maintaining country tax data
+
+- Country schedules and rate references: [`src/data/countries.ts`](src/data/countries.ts).
+- Business checklists: [`src/data/business.ts`](src/data/business.ts).
+- Legal and department links: [`src/data/legal-resources.ts`](src/data/legal-resources.ts).
+- Calculation engine and regression fixtures: [`src/lib/tax.ts`](src/lib/tax.ts) and [`src/lib/tax.test.ts`](src/lib/tax.test.ts).
+- Run `npm run test:tax:browser` after a build to check all country sets, six responsive widths, privacy masking and static source content.
+- Run `npm run check:tax:sources` with network access for a reference-URL health report. Government bot restrictions and timeouts require a manual follow-up; an HTTP 200 does not validate legal content.
+
+Do not change a year label without reviewing the official schedule, relevant adjustments and scope. Update fixtures with independently checked examples and re-run lint, typecheck, tests and the production build.

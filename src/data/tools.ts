@@ -1,3 +1,4 @@
+import { TAX_TOOLS } from "./tax-tools";
 import { EXTRA_TOOLS } from "./extra-tools";
 import { AI_PROMPT_TOOLS } from "./ai-prompts";
 import type { ComponentType } from "react";
@@ -9,7 +10,8 @@ export type ToolCategory =
   | "generator"
   | "developer"
   | "seo"
-  | "ai";
+  | "ai"
+  | "tax";
 
 export interface ToolFaq {
   question: string;
@@ -37,6 +39,11 @@ export const TOOL_CATEGORIES: Record<
   ToolCategory,
   { label: string; blurb: string }
 > = {
+  tax: {
+    label: "Tax & Business",
+    blurb:
+      "Country income tax, sales tax, VAT and GST calculators, plus practical business-registration guides with official sources.",
+  },
   ai: {
     label: "AI Prompts",
     blurb:
@@ -470,6 +477,7 @@ export const TOOLS: ToolDefinition[] = [
   ...ORIGINAL_TOOLS,
   ...EXTRA_TOOLS,
   ...AI_PROMPT_TOOLS,
+  ...TAX_TOOLS,
 ];
 
 export function getTool(slug: string): ToolDefinition | undefined {

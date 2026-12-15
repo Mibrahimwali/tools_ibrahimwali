@@ -2,6 +2,7 @@ import { chromium, expect } from "@playwright/test";
 import path from "node:path";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
+import { TOOLS } from "../.ssr/entry-server.js";
 import { staticServer } from "./serve.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const out = path.join(root, ".qa");
@@ -35,7 +36,7 @@ const run = async (slug, button, input, expected) => {
 };
 try {
   await page.goto(base);
-  await expect(page.locator(".tool-card")).toHaveCount(31);
+  await expect(page.locator(".tool-card")).toHaveCount(TOOLS.length);
   await page.screenshot({
     path: path.join(out, "home-desktop.png"),
     fullPage: true,
@@ -254,7 +255,7 @@ try {
     );
   }
   await page.goto(base + "/blog");
-  await expect(page.locator(".guide-card")).toHaveCount(31);
+  await expect(page.locator(".guide-card")).toHaveCount(TOOLS.length);
   await page.goto(base + "/blog/contrast-checker-guide");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "Contrast",
@@ -308,7 +309,7 @@ try {
   });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.reload();
-  await expect(page.locator(".tool-card")).toHaveCount(31);
+  await expect(page.locator(".tool-card")).toHaveCount(TOOLS.length);
   expect(errors).toEqual([]);
   console.log(
     "Browser checks passed: 31 tools, downloads, search, favorites, guides, Ask AI, 404, themes, reduced motion, and five viewport widths.",

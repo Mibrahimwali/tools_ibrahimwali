@@ -8,6 +8,12 @@ import {
   TOOL_CATEGORIES,
   GUIDES,
   CONTENT_DATE,
+  pageDate,
+  COUNTRIES,
+  REVIEWED,
+  BUSINESS,
+  businessSections,
+  LEGAL_RESOURCES,
 } from "../.ssr/entry-server.js";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
@@ -49,6 +55,9 @@ const xml = (s) => escape(s).replace(/'/g, "&apos;");
 const json = (s) => JSON.stringify(s).replace(/</g, "\\u003c");
 function graph(page) {
   const url = BASE + page.path;
+  const business = BUSINESS.find(
+    (b) => page.path === `/start-business/${b.country}`,
+  );
   const tool = TOOLS.find((t) => page.path === "/" + t.slug),
     guide = GUIDES.find((g) => page.path === "/blog/" + g.slug);
   const objects = [
@@ -81,16 +90,26 @@ function graph(page) {
       url,
       description: tool.description,
       applicationCategory:
-        tool.category === "ai" ? "EducationalApplication" : "UtilitiesApplication",
+        tool.category === "ai"
+          ? "EducationalApplication"
+          : "UtilitiesApplication",
       operatingSystem: "Web browser",
       browserRequirements:
-        tool.category === "ai"
-          ? "JavaScript required; opens external AI assistants in a new tab."
-          : "JavaScript required; modern browser with Canvas and Web Crypto support.",
+        tool.category === "tax"
+          ? "JavaScript required for the interactive calculation; methodology and official references are available in HTML."
+          : tool.category === "ai"
+            ? "JavaScript required; opens external AI assistants in a new tab."
+            : "JavaScript required; modern browser with Canvas and Web Crypto support.",
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       creator: { "@id": author["@id"] },
       featureList: tool.benefits,
       keywords: tool.keywords,
+      ...(tool.category === "tax"
+        ? {
+            applicationSubCategory: "Tax calculator",
+            isAccessibleForFree: true,
+          }
+        : {}),
     });
     if (tool.howTo?.length) {
       objects.push({
@@ -119,14 +138,47 @@ function graph(page) {
       mainEntityOfPage: { "@id": url + "#page" },
       author: { "@id": author["@id"] },
       publisher: { "@id": author["@id"] },
-      datePublished: CONTENT_DATE,
-      dateModified: CONTENT_DATE,
+      datePublished:
+        guide?.toolSlug &&
+        TOOLS.find((t) => t.slug === guide.toolSlug)?.category === "tax"
+          ? REVIEWED
+          : CONTENT_DATE,
+      dateModified:
+        guide?.toolSlug &&
+        TOOLS.find((t) => t.slug === guide.toolSlug)?.category === "tax"
+          ? REVIEWED
+          : CONTENT_DATE,
       image: BASE + "/og-image.png",
       about: { "@id": BASE + "/" + guide.toolSlug + "#software" },
       inLanguage: "en",
     });
   } else if (page.path !== "/")
     crumbs.push({ name: page.title.split(" | ")[0], url });
+  if (business) {
+    const country = COUNTRIES.find((c) => c.slug === business.country);
+    crumbs.splice(1, 0, {
+      name: "Tax & business",
+      url: BASE + "/category/tax",
+    });
+    objects.push({
+      "@type": "Article",
+      "@id": url + "#article",
+      headline: `Starting a business in ${country.name}`,
+      description: page.description,
+      author: { "@id": author["@id"] },
+      publisher: { "@id": author["@id"] },
+      mainEntityOfPage: { "@id": url + "#page" },
+      datePublished: REVIEWED,
+      dateModified: REVIEWED,
+      inLanguage: "en",
+      citation: [
+        business.source.url,
+        country.incomeSource.url,
+        country.salesSource.url,
+        ...LEGAL_RESOURCES[business.country].map((s) => s.url),
+      ],
+    });
+  }
   if (crumbs.length > 1)
     objects.push({
       "@type": "BreadcrumbList",
@@ -144,12 +196,22 @@ function graph(page) {
     objects.push({
       "@type": "ItemList",
       name: page.title,
-      itemListElement: selected.map((t, i) => ({
-        "@type": "ListItem",
-        position: i + 1,
-        name: t.shortName,
-        url: BASE + "/" + t.slug,
-      })),
+      itemListElement: [
+        ...selected.map((t, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: t.shortName,
+          url: BASE + "/" + t.slug,
+        })),
+        ...(page.path === "/category/tax"
+          ? BUSINESS.map((b, i) => ({
+              "@type": "ListItem",
+              position: selected.length + i + 1,
+              name: `Start a business in ${COUNTRIES.find((c) => c.slug === b.country).name}`,
+              url: BASE + `/start-business/${b.country}`,
+            }))
+          : []),
+      ],
     });
   }
   if (tool)
@@ -168,7 +230,8 @@ function head(page) {
   const canonical = BASE + page.path;
   const verification = process.env.GOOGLE_SITE_VERIFICATION;
   const tool = TOOLS.find((t) => page.path === "/" + t.slug);
-  const isArticle = page.path.startsWith("/blog/");
+  const isArticle =
+    page.path.startsWith("/blog/") || page.path.startsWith("/start-business/");
   return `<title>${escape(page.title)}</title>
 ${verification ? `<meta name="google-site-verification" content="${escape(verification)}"/>` : ""}
 <link rel="alternate" type="application/rss+xml" title="Ibrahim Tools Guides" href="/feed.xml"/>
@@ -187,7 +250,7 @@ ${page.keywords || tool?.keywords ? `<meta name="keywords" content="${escape(pag
 <meta property="og:image" content="${BASE}/og-image.png"/>
 <meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>
 <meta property="og:image:alt" content="Ibrahim Tools — free tools and AI prompts for everyday work"/>
-${isArticle ? `<meta property="article:published_time" content="${CONTENT_DATE}"/><meta property="article:modified_time" content="${CONTENT_DATE}"/><meta property="article:author" content="Muhammad Ibrahim"/>` : ""}
+${isArticle ? `<meta property="article:published_time" content="${pageDate(page.path)}"/><meta property="article:modified_time" content="${pageDate(page.path)}"/><meta property="article:author" content="Muhammad Ibrahim"/>` : ""}
 <meta name="twitter:card" content="summary_large_image"/><meta name="twitter:site" content="@iamibrahimwali"/><meta name="twitter:creator" content="@iamibrahimwali"/>
 <meta name="twitter:title" content="${escape(page.title)}"/><meta name="twitter:description" content="${escape(page.description)}"/>
 <meta name="twitter:image" content="${BASE}/og-image.png"/><meta name="twitter:image:alt" content="Ibrahim Tools — free tools and AI prompts"/>
@@ -196,8 +259,31 @@ ${isArticle ? `<meta property="article:published_time" content="${CONTENT_DATE}"
 function markdown(page) {
   const tool = TOOLS.find((t) => page.path === "/" + t.slug),
     guide = GUIDES.find((g) => page.path === "/blog/" + g.slug);
+  const business = BUSINESS.find(
+    (b) => page.path === `/start-business/${b.country}`,
+  );
+  const country = COUNTRIES.find(
+    (c) =>
+      (tool || guide)?.slug?.startsWith(c.slug + "-") ||
+      business?.country === c.slug,
+  );
   let body = `# ${page.title}\n\n> ${page.description}\n\nCanonical: ${BASE}${page.path}\nAuthor: [Muhammad Ibrahim](https://ibrahimwali.com)\n\n`;
-  if (tool) {
+  if (business) {
+    body +=
+      business.intro +
+      "\n\n" +
+      businessSections(business)
+        .map((s) => `## ${s.heading}\n\n${s.text}`)
+        .join("\n\n") +
+      `\n\n## Key legal frameworks\n\n${business.laws.map((l) => `- ${l}`).join("\n")}\n\n## Documents\n\n${business.documents.map((d) => `- ${d}`).join("\n")}\n\n${business.watch}\n\nOfficial registration guidance: [${business.source.title}](${business.source.url})\n`;
+  } else if (page.path === "/category/tax") {
+    body +=
+      "## Country tax and business resources\n\n" +
+      COUNTRIES.map(
+        (c) =>
+          `### ${c.name}\n\n- [Income tax](${BASE}/${c.slug}-income-tax-calculator): ${c.year}, ${c.profile}.\n- [${c.salesName}](${BASE}/${c.slug}-sales-tax-calculator)\n- [Start a business](${BASE}/start-business/${c.slug})`,
+      ).join("\n\n");
+  } else if (tool) {
     body += `## How to use\n\n${tool.howTo.map((s, i) => `${i + 1}. ${s}`).join("\n")}\n\n## Questions and limitations\n\n${tool.faqs.map((f) => `### ${f.question}\n\n${f.answer}`).join("\n\n")}\n\n## Guide\n\n- [${tool.shortName} guide](${BASE}/blog/${tool.slug}-guide)\n\n## Related tools\n\n${tool.related.map((s) => `- [${TOOLS.find((t) => t.slug === s)?.shortName || s}](${BASE}/${s})`).join("\n")}`;
   } else if (guide) {
     body +=
@@ -223,6 +309,28 @@ function markdown(page) {
         .map((t) => `- [${t.shortName}](${BASE}/${t.slug}): ${t.description}`)
         .join("\n");
   }
+  if (country && !business) {
+    body +=
+      "\n\n## Published rate schedules\n\n" +
+      (country.model === "germany"
+        ? "Germany uses the section 32a polynomial formula, with whole-euro rounding. See the calculator page and official ministry source for the formula."
+        : country.brackets
+            .map(
+              (b, i) =>
+                `- Annual taxable income ${i ? country.brackets[i - 1].upTo : 0} to ${Number.isFinite(b.upTo) ? b.upTo : "above"} ${country.currency}: ${b.rate}%.`,
+            )
+            .join("\n")) +
+      "\n\nSales-tax presets (classification must be checked):\n\n" +
+      country.salesRates.map((r) => `- ${r.label}: ${r.rate}%.`).join("\n");
+  }
+  if (business)
+    body +=
+      "\n\n## Official legal and regulatory resources\n\n" +
+      LEGAL_RESOURCES[business.country]
+        .map((s) => `- [${s.title}](${s.url})`)
+        .join("\n");
+  if (country)
+    body += `\n\n## Country scope and sources\n\nReviewed: ${REVIEWED}. Income period: ${country.year}.\n\n${country.incomeNote}\n\nExcluded: ${country.excluded}\n\n${country.salesNote}\n\n- [${country.incomeSource.title}](${country.incomeSource.url})\n- [${country.salesSource.title}](${country.salesSource.url})\n- [Country directory](${BASE}/category/tax)\n`;
   return body + "\n";
 }
 if (!template.includes("<!--head-->") || !template.includes("<!--app-->"))
@@ -253,13 +361,13 @@ fs.writeFileSync(
 const indexable = PAGES.filter((p) => !p.noindex);
 fs.writeFileSync(
   path.join(dist, "sitemap.xml"),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map((p) => ` <url><loc>${xml(BASE + p.path)}</loc><lastmod>${CONTENT_DATE}</lastmod></url>`).join("\n")}\n</urlset>\n`,
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map((p) => ` <url><loc>${xml(BASE + p.path)}</loc><lastmod>${p.path.startsWith("/start-business/") || p.path === "/category/tax" || p.path.includes("-tax-calculator") ? REVIEWED : CONTENT_DATE}</lastmod></url>`).join("\n")}\n</urlset>\n`,
 );
 fs.writeFileSync(
   path.join(dist, "robots.txt"),
   `User-agent: *\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nUser-agent: anthropic-ai\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: Applebot-Extended\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n\n# Human and AI-readable documentation: ${BASE}/llms.txt\n`,
 );
-const llms = `# Ibrahim Tools\n\n> Free browser tools and AI prompt templates by Muhammad Ibrahim for images, writing, developers, teaching, and SEO. No account or ads. Analytics is optional and consent-based. Utility tool inputs run locally. AI Prompt pages edit placeholders locally, then open ChatGPT, Claude, Grok, Perplexity, or another assistant with the filled prompt.\n\nUse canonical pages for citations. Each tool has instructions, limitations, a guide, and related links. This file is a discovery aid, not a guarantee of inclusion in AI answers. Markdown companions are available at /{slug}.md and /blog/{slug}-guide.md.\n\n## Core\n\n- [Directory](${BASE}/): All tools.\n- [AI Prompts](${BASE}/category/ai): Editable prompt templates with open-in-assistant buttons.\n- [Guides](${BASE}/blog): Practical tool guides.\n- [Developer](${BASE}/about): Muhammad Ibrahim; [portfolio](https://ibrahimwali.com).\n- [Privacy](${BASE}/privacy): Browser storage and external AI links.\n- [Full documentation](${BASE}/llms-full.txt)\n- [Machine-readable search index](${BASE}/search-index.json)\n\n${Object.entries(
+const llms = `# Ibrahim Tools\n\n> Free browser tools and AI prompt templates by Muhammad Ibrahim for images, writing, developers, teaching, and SEO. No account or ads. Analytics is optional and consent-based. Utility tool inputs run locally. AI Prompt pages edit placeholders locally, then open ChatGPT, Claude, Grok, Perplexity, or another assistant with the filled prompt.\n\nUse canonical pages for citations. Each tool has instructions, limitations, a guide, and related links. This file is a discovery aid, not a guarantee of inclusion in AI answers. Markdown companions are available at /{slug}.md and /blog/{slug}-guide.md.\n\n## Core\n\n- [Tax & business](${BASE}/category/tax): 20 country income-tax calculators, 20 sales-tax/VAT/GST calculators and 20 business-starting guides. Each calculator has a stated period and scope.\n${COUNTRIES.map((c) => `- [Start a business in ${c.name}](${BASE}/start-business/${c.slug}): Registration and legal starter checklist.`).join("\n")}\n- [Directory](${BASE}/): All tools.\n- [AI Prompts](${BASE}/category/ai): Editable prompt templates with open-in-assistant buttons.\n- [Guides](${BASE}/blog): Practical tool guides.\n- [Developer](${BASE}/about): Muhammad Ibrahim; [portfolio](https://ibrahimwali.com).\n- [Privacy](${BASE}/privacy): Browser storage and external AI links.\n- [Full documentation](${BASE}/llms-full.txt)\n- [Machine-readable search index](${BASE}/search-index.json)\n\n${Object.entries(
   TOOL_CATEGORIES,
 )
   .map(
@@ -296,7 +404,7 @@ fs.writeFileSync(
 );
 fs.writeFileSync(
   path.join(dist, "feed.xml"),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Ibrahim Tools Guides</title><link>${BASE}/blog</link><description>Practical guides for free browser tools.</description>${GUIDES.map((g) => `<item><title>${xml(g.title)}</title><link>${BASE}/blog/${g.slug}</link><guid isPermaLink="true">${BASE}/blog/${g.slug}</guid><description>${xml(g.description)}</description><pubDate>${new Date(CONTENT_DATE + "T00:00:00Z").toUTCString()}</pubDate></item>`).join("")}</channel></rss>`,
+  `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Ibrahim Tools Guides</title><link>${BASE}/blog</link><description>Practical guides for free browser tools.</description>${GUIDES.map((g) => `<item><title>${xml(g.title)}</title><link>${BASE}/blog/${g.slug}</link><guid isPermaLink="true">${BASE}/blog/${g.slug}</guid><description>${xml(g.description)}</description><pubDate>${new Date(pageDate(`/blog/${g.slug}`) + "T00:00:00Z").toUTCString()}</pubDate></item>`).join("")}</channel></rss>`,
 );
 console.log(
   `Rendered ${PAGES.length} complete HTML pages, 404, sitemap, RSS, Markdown, and AI discovery files.`,

@@ -23,6 +23,7 @@ import {
   type AiAudienceTag,
 } from "../data/ai-prompts";
 import { GUIDES } from "../data/guides";
+import { BUSINESS_PAGES } from "../data/business";
 import Breadcrumb from "./Breadcrumb";
 const nf = new Intl.NumberFormat("en-US");
 const AUDIENCE_TAG_IDS = Object.keys(AI_AUDIENCE_TAGS) as AiAudienceTag[];
@@ -118,6 +119,14 @@ export default function Directory({
           ),
         )
       : [];
+  const businessMatches =
+    path === "/search" && tokens.length
+      ? BUSINESS_PAGES.filter((p) =>
+          tokens.every((q) =>
+            (p.title + " " + p.description).toLowerCase().includes(q),
+          ),
+        )
+      : [];
   return (
     <>
       {!category && path !== "/search" ? (
@@ -139,6 +148,9 @@ export default function Directory({
             <div className="hero-links">
               <a className="text-link" href="#all-tools">
                 Explore all {TOOLS.length} tools <ArrowDown size={16} />
+              </a>
+              <a className="text-link" href="/category/tax">
+                Tax & business in 20 countries <ArrowUpRight size={16} />
               </a>
               <span>
                 <ShieldCheck size={16} />
@@ -260,7 +272,10 @@ export default function Directory({
           </button>
         </div>
         {showingAi && (
-          <div className="tag-filters" aria-label="Filter AI prompts by audience">
+          <div
+            className="tag-filters"
+            aria-label="Filter AI prompts by audience"
+          >
             <span className="tag-filters-label">Best for</span>
             <button
               className={audienceTag === "all" ? "active" : ""}
@@ -295,7 +310,10 @@ export default function Directory({
         {splitListing ? (
           <>
             {utilityTools.length > 0 && (
-              <section className="directory-group" aria-labelledby="utility-tools-heading">
+              <section
+                className="directory-group"
+                aria-labelledby="utility-tools-heading"
+              >
                 <div className="directory-group-head">
                   <div>
                     <span className="eyebrow">Browser utilities</span>
@@ -309,7 +327,10 @@ export default function Directory({
               </section>
             )}
             {aiTools.length > 0 && (
-              <section className="directory-group" aria-labelledby="ai-prompts-heading">
+              <section
+                className="directory-group"
+                aria-labelledby="ai-prompts-heading"
+              >
                 <div className="directory-group-head">
                   <div>
                     <span className="eyebrow">Open in your assistant</span>
@@ -352,6 +373,19 @@ export default function Directory({
               Show all tools
             </button>
           </div>
+        )}
+        {businessMatches.length > 0 && (
+          <section className="content-section">
+            <h2>Business-starting guides</h2>
+            <div className="related-guides">
+              {businessMatches.map((p) => (
+                <a key={p.path} href={p.path}>
+                  {p.title.replace(" | Ibrahim Tools", "")}
+                  <ArrowUpRight size={16} />
+                </a>
+              ))}
+            </div>
+          </section>
         )}
         {guideMatches.length > 0 && (
           <section className="content-section">

@@ -24,8 +24,14 @@ import {
 } from "./data/tools";
 import { audienceLabel } from "./data/ai-prompts";
 import { GUIDES } from "./data/guides";
-import { CONTENT_DATE, pageFor } from "./data/pages";
+import { CONTENT_DATE, pageDate, pageFor } from "./data/pages";
 import { AUTHOR_URL } from "./lib";
+import { countryForTool } from "./data/countries";
+import CountryFlag from "./components/tax/CountryFlag";
+import CountryDirectory from "./components/tax/CountryDirectory";
+import TaxEditorial from "./components/tax/TaxEditorial";
+import BusinessPage from "./components/tax/BusinessPage";
+import { getBusiness } from "./data/business";
 import AskAI from "./components/AskAI";
 import AnalyticsConsent, {
   CookieSettings,
@@ -145,6 +151,7 @@ export default function App({ path }: { path: string }) {
           <nav aria-label="Main navigation">
             <a href="/#all-tools">Tools</a>
             <a href="/category/ai">AI prompts</a>
+            <a href="/category/tax">Tax & business</a>
             <a href="/blog">Guides</a>
             <a href="/about">The developer</a>
           </nav>
@@ -182,7 +189,9 @@ export default function App({ path }: { path: string }) {
         </div>
       </header>
       <main id="main" className="container">
-        {(path === "/" || path === "/search" || category) && (
+        {(path === "/" ||
+          path === "/search" ||
+          (category && category !== "tax")) && (
           <Directory
             path={path}
             category={category}
@@ -190,6 +199,10 @@ export default function App({ path }: { path: string }) {
             recent={recent}
             card={card}
           />
+        )}
+        {category === "tax" && <CountryDirectory />}
+        {path.startsWith("/start-business/") && getBusiness(path.slice(16)) && (
+          <BusinessPage slug={path.slice(16)} />
         )}
         {tool && (
           <>
@@ -203,6 +216,15 @@ export default function App({ path }: { path: string }) {
               ]}
             />
             <div className="page-heading">
+              {countryForTool(tool.slug) && (
+                <div className="country-page-identity">
+                  <CountryFlag country={countryForTool(tool.slug)!} />
+                  <span className="eyebrow">
+                    {countryForTool(tool.slug)!.name} /{" "}
+                    {countryForTool(tool.slug)!.currency}
+                  </span>
+                </div>
+              )}
               <span className="eyebrow">
                 {TOOL_CATEGORIES[tool.category].label} / browser workspace
               </span>
@@ -264,6 +286,7 @@ export default function App({ path }: { path: string }) {
                 )}
               </WorkspaceBoundary>
             </section>
+            {tool.category === "tax" && <TaxEditorial slug={tool.slug} />}
             <section className="howto content-section">
               <div>
                 <span className="eyebrow">A quick start</span>
@@ -361,6 +384,14 @@ export default function App({ path }: { path: string }) {
             />
             <article className="article">
               <header>
+                {countryForTool(guide.toolSlug) && (
+                  <div className="country-page-identity">
+                    <CountryFlag country={countryForTool(guide.toolSlug)!} />
+                    <span className="eyebrow">
+                      {countryForTool(guide.toolSlug)!.name}
+                    </span>
+                  </div>
+                )}
                 <span className="eyebrow">
                   A practical guide /{" "}
                   {TOOL_CATEGORIES[getTool(guide.toolSlug)!.category].label}
@@ -369,7 +400,17 @@ export default function App({ path }: { path: string }) {
                 <div className="byline">
                   <img src="/brand/logo.png" width={32} height={32} alt="" />
                   <a href="/about">Muhammad Ibrahim</a>
-                  <time dateTime={CONTENT_DATE}>November 1, 2026</time>
+                  <time dateTime={pageDate(path)}>
+                    {new Date(pageDate(path) + "T12:00:00Z").toLocaleDateString(
+                      "en-US",
+                      {
+                        year: "numeric",
+                        month: "long",
+                        day: "numeric",
+                        timeZone: "UTC",
+                      },
+                    )}
+                  </time>
                 </div>
                 <p className="article-intro">
                   {getTool(guide.toolSlug)!.tagline}
@@ -423,6 +464,7 @@ export default function App({ path }: { path: string }) {
             </section>
           </>
         )}
+        {guide && <TaxEditorial slug={guide.toolSlug} />}
         {path === "/about" && (
           <>
             <Breadcrumb items={[["The developer", "/about"]]} />
