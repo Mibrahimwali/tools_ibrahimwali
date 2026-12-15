@@ -2640,3 +2640,37 @@ img {
     padding: 0 16px 16px;
   }
 }
+.tool-reference {
+  max-width: 85ch;
+}
+.tool-reference > p {
+  color: var(--muted);
+}
+.tool-reference details {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  margin: 24px 0;
+}
+.tool-reference summary {
+  padding: 18px 22px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.tool-reference pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  background: var(--soft);
+  border-radius: var(--radius);
+  padding: 22px;
+  max-height: 560px;
+  overflow: auto;
+  font:
+    12px/1.8 "DM Mono",
+    monospace;
+}
+.tool-reference details pre {
+  margin: 0;
+  border-radius: 0 0 var(--radius) var(--radius);
+}

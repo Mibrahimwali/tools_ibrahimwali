@@ -364,3 +364,15 @@ For feedback, include the tool name, your browser, what you expected, and what h
 - Run `npm run check:tax:sources` with network access for a reference-URL health report. Government bot restrictions and timeouts require a manual follow-up; an HTTP 200 does not validate legal content.
 
 Do not change a year label without reviewing the official schedule, relevant adjustments and scope. Update fixtures with independently checked examples and re-run lint, typecheck, tests and the production build.
+
+## SEO checks and search visibility
+
+See [SEO-AUDIT.md](SEO-AUDIT.md) for the live audit, indexing findings and Search Console steps. The production build creates a unique 1200×630 PNG preview for every page, validates native ICO/PNG icon formats, and checks canonicals, indexability, social tags and machine-readable content.
+
+- `npm run check:seo`: validate a completed build's social images, icons, indexing rules, section sitemaps and AI-readable catalog.
+- `npm run test:seo:browser`: test useful page content with JavaScript disabled, image responses and mobile hydration in Chrome.
+- `npm run audit:seo:live -- --all`: inspect public deployed pages for response errors, unexpected noindex directives and canonical mismatches. Results are written to `.qa/live-seo-audit.json`.
+
+The existing `/sitemap.xml` remains the primary submission URL. `/sitemap-index.xml` and section sitemaps provide optional per-category diagnostics. `/tools.json` and `/llms.txt` help public-content discovery; they do not guarantee search indexing or AI recommendations. HTML tool pages are indexable, while internal search, errors and duplicate helper formats are intentionally excluded.
+
+OG images and icons use `@resvg/resvg-js` only at build time. The bundled Manrope build fonts include their SIL Open Font License in `scripts/assets/`. No Chrome installation or remote image service is needed for deployment builds.

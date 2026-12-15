@@ -16,6 +16,8 @@ export function staticServer(port = 4175) {
     ".txt": "text/plain; charset=utf-8",
     ".md": "text/markdown; charset=utf-8",
     ".png": "image/png",
+    ".webp": "image/webp",
+    ".avif": "image/avif",
     ".svg": "image/svg+xml",
     ".ico": "image/x-icon",
     ".woff": "font/woff",
@@ -47,7 +49,13 @@ export function staticServer(port = 4175) {
       file = path.join(root, "404.html");
       status = 404;
     }
+    const isDocumentation =
+      /\.(md)$/.test(file) ||
+      ["llms.txt", "llms-full.txt", "tools.json", "search-index.json"].includes(
+        path.basename(file),
+      );
     res.writeHead(status, {
+      ...(isDocumentation ? { "X-Robots-Tag": "noindex, follow" } : {}),
       "Content-Type": types[path.extname(file)] || "application/octet-stream",
       "X-Content-Type-Options": "nosniff",
     });

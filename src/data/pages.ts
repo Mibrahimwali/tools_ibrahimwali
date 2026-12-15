@@ -10,7 +10,7 @@ export const PAGES = [
   {
     path: "/",
     title: "Free Browser Tools & AI Prompts | Ibrahim Tools",
-    description: `${toolCount} free tools including ${aiCount} AI prompts for images, writing, social posts, finance, data, teaching, and SEO. Edit placeholders locally, then open ChatGPT, Claude, Grok, or Perplexity.`,
+    description: `${toolCount} free browser tools: image converters, developer utilities, ${aiCount} AI prompts and country tax calculators. No signup. Clear guides and private inputs.`,
   },
   {
     path: "/search",

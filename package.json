@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 4175",
-    "build": "tsc --noEmit && vite build && vite build --ssr src/entry-server.tsx --outDir .ssr && node scripts/prerender.mjs && node scripts/check-site.mjs",
+    "build": "node scripts/generate-icons.mjs && tsc --noEmit && vite build && vite build --ssr src/entry-server.tsx --outDir .ssr && node scripts/render-og.mjs && node scripts/prerender.mjs && node scripts/check-site.mjs && node scripts/check-seo.mjs",
     "preview": "node scripts/serve.mjs",
     "check": "tsc --noEmit",
     "lint": "eslint src",
@@ -14,7 +14,11 @@
     "og:render": "node scripts/render-og.mjs",
     "test:analytics": "node scripts/analytics-check.mjs",
     "test:tax:browser": "node scripts/tax-browser-check.mjs",
-    "check:tax:sources": "node scripts/check-tax-sources.mjs"
+    "check:tax:sources": "node scripts/check-tax-sources.mjs",
+    "icons:generate": "node scripts/generate-icons.mjs",
+    "audit:seo:live": "node scripts/audit-live-seo.mjs",
+    "check:seo": "node scripts/check-seo.mjs",
+    "test:seo:browser": "node scripts/seo-browser-check.mjs"
   },
   "dependencies": {
     "@fontsource/dm-mono": "^5.3.0",
@@ -27,6 +31,7 @@
   "devDependencies": {
     "@eslint/js": "^9.32.0",
     "@playwright/test": "^1.64.1",
+    "@resvg/resvg-js": "^2.6.2",
     "@types/node": "^22.16.5",
     "@types/qrcode": "^1.5.6",
     "@types/react": "^18.3.23",

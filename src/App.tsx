@@ -32,6 +32,7 @@ import CountryDirectory from "./components/tax/CountryDirectory";
 import TaxEditorial from "./components/tax/TaxEditorial";
 import BusinessPage from "./components/tax/BusinessPage";
 import { getBusiness } from "./data/business";
+import ToolReference from "./components/ToolReference";
 import AskAI from "./components/AskAI";
 import AnalyticsConsent, {
   CookieSettings,
@@ -287,6 +288,7 @@ export default function App({ path }: { path: string }) {
               </WorkspaceBoundary>
             </section>
             {tool.category === "tax" && <TaxEditorial slug={tool.slug} />}
+            <ToolReference slug={tool.slug} />
             <section className="howto content-section">
               <div>
                 <span className="eyebrow">A quick start</span>

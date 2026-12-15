@@ -10,3 +10,14 @@ export function render(path: string) {
 }
 
 export { LEGAL_RESOURCES } from "./data/legal-resources";
+
+export {
+  SITE_URL,
+  SITE_NAME,
+  socialImagePath,
+  socialImageAlt,
+  SEARCH_CRAWLERS,
+  EXISTING_CRAWLERS,
+} from "./data/seo";
+export { getAiPrompt } from "./data/ai-prompts";
+export { EXTRA_DETAILS } from "./data/extra-tools";

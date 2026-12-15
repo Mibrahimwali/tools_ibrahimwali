@@ -14,15 +14,29 @@ import {
   BUSINESS,
   businessSections,
   LEGAL_RESOURCES,
+  SITE_URL,
+  SITE_NAME,
+  socialImagePath,
+  socialImageAlt,
+  SEARCH_CRAWLERS,
+  EXISTING_CRAWLERS,
+  getAiPrompt,
+  EXTRA_DETAILS,
 } from "../.ssr/entry-server.js";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
-const BASE = "https://tools.ibrahimwali.com";
+const BASE = SITE_URL;
 const author = {
   "@type": "Person",
   "@id": BASE + "/#author",
   name: "Muhammad Ibrahim",
   url: "https://ibrahimwali.com",
+  image: {
+    "@type": "ImageObject",
+    url: BASE + "/brand/logo.png",
+    width: 128,
+    height: 128,
+  },
   sameAs: [
     "https://www.linkedin.com/in/iamibrahimwali/",
     "https://github.com/Mibrahimwali",
@@ -52,7 +66,7 @@ const escape = (s) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 const xml = (s) => escape(s).replace(/'/g, "&apos;");
-const json = (s) => JSON.stringify(s).replace(/</g, "\\u003c");
+const json = (s) => JSON.stringify(s).replace(/</g, "\u003c");
 function graph(page) {
   const url = BASE + page.path;
   const business = BUSINESS.find(
@@ -69,6 +83,14 @@ function graph(page) {
       url,
       name: page.title,
       description: page.description,
+      dateModified: pageDate(page.path),
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: BASE + socialImagePath(page.path),
+        width: 1200,
+        height: 630,
+        caption: socialImageAlt(page.title),
+      },
       isPartOf: { "@id": website["@id"] },
       author: { "@id": author["@id"] },
       inLanguage: "en",
@@ -148,7 +170,7 @@ function graph(page) {
         TOOLS.find((t) => t.slug === guide.toolSlug)?.category === "tax"
           ? REVIEWED
           : CONTENT_DATE,
-      image: BASE + "/og-image.png",
+      image: BASE + socialImagePath(page.path),
       about: { "@id": BASE + "/" + guide.toolSlug + "#software" },
       inLanguage: "en",
     });
@@ -168,6 +190,7 @@ function graph(page) {
       author: { "@id": author["@id"] },
       publisher: { "@id": author["@id"] },
       mainEntityOfPage: { "@id": url + "#page" },
+      image: BASE + socialImagePath(page.path),
       datePublished: REVIEWED,
       dateModified: REVIEWED,
       inLanguage: "en",
@@ -229,11 +252,15 @@ function graph(page) {
 function head(page) {
   const canonical = BASE + page.path;
   const verification = process.env.GOOGLE_SITE_VERIFICATION;
+  const bingVerification = process.env.BING_SITE_VERIFICATION;
+  const image = BASE + socialImagePath(page.path === "/404" ? "/" : page.path),
+    imageAlt = socialImageAlt(page.title);
   const tool = TOOLS.find((t) => page.path === "/" + t.slug);
   const isArticle =
     page.path.startsWith("/blog/") || page.path.startsWith("/start-business/");
   return `<title>${escape(page.title)}</title>
 ${verification ? `<meta name="google-site-verification" content="${escape(verification)}"/>` : ""}
+${bingVerification ? `<meta name="msvalidate.01" content="${escape(bingVerification)}"/>` : ""}
 <link rel="alternate" type="application/rss+xml" title="Ibrahim Tools Guides" href="/feed.xml"/>
 <meta name="description" content="${escape(page.description)}"/>
 ${page.keywords || tool?.keywords ? `<meta name="keywords" content="${escape(page.keywords || tool.keywords)}"/>` : ""}
@@ -247,13 +274,15 @@ ${page.keywords || tool?.keywords ? `<meta name="keywords" content="${escape(pag
 <meta property="og:url" content="${canonical}"/>
 <meta property="og:site_name" content="Ibrahim Tools"/>
 <meta property="og:locale" content="en_US"/>
-<meta property="og:image" content="${BASE}/og-image.png"/>
+<meta property="og:image" content="${image}"/>
+<meta property="og:image:secure_url" content="${image}"/>
+<meta property="og:image:type" content="image/png"/>
 <meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="Ibrahim Tools — free tools and AI prompts for everyday work"/>
+<meta property="og:image:alt" content="${escape(imageAlt)}"/>
 ${isArticle ? `<meta property="article:published_time" content="${pageDate(page.path)}"/><meta property="article:modified_time" content="${pageDate(page.path)}"/><meta property="article:author" content="Muhammad Ibrahim"/>` : ""}
 <meta name="twitter:card" content="summary_large_image"/><meta name="twitter:site" content="@iamibrahimwali"/><meta name="twitter:creator" content="@iamibrahimwali"/>
 <meta name="twitter:title" content="${escape(page.title)}"/><meta name="twitter:description" content="${escape(page.description)}"/>
-<meta name="twitter:image" content="${BASE}/og-image.png"/><meta name="twitter:image:alt" content="Ibrahim Tools — free tools and AI prompts"/>
+<meta name="twitter:image" content="${image}"/><meta name="twitter:image:alt" content="${escape(imageAlt)}"/>
 <script type="application/ld+json">${json(graph(page))}</script>`;
 }
 function markdown(page) {
@@ -309,6 +338,12 @@ function markdown(page) {
         .map((t) => `- [${t.shortName}](${BASE}/${t.slug}): ${t.description}`)
         .join("\n");
   }
+  const prompt = tool && getAiPrompt(tool.slug),
+    example = tool && EXTRA_DETAILS[tool.slug];
+  if (prompt)
+    body += `\n\n## Public prompt template\n\n${prompt.template}\n\nPersonalize bracketed fields in the workspace. This is a template, not an AI-generated answer.\n`;
+  else if (example)
+    body += `\n\n## Example input\n\n${example.example}\n\n${example.limitation}\n`;
   if (country && !business) {
     body +=
       "\n\n## Published rate schedules\n\n" +
@@ -365,9 +400,9 @@ fs.writeFileSync(
 );
 fs.writeFileSync(
   path.join(dist, "robots.txt"),
-  `User-agent: *\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nUser-agent: anthropic-ai\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: Applebot-Extended\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n\n# Human and AI-readable documentation: ${BASE}/llms.txt\n`,
+  `User-agent: *\nAllow: /\n\n${[...SEARCH_CRAWLERS, ...EXISTING_CRAWLERS].map((bot) => `User-agent: ${bot}\nAllow: /`).join("\n\n")}\n\nSitemap: ${BASE}/sitemap.xml\n\n# Public content documentation: ${BASE}/llms.txt\n`,
 );
-const llms = `# Ibrahim Tools\n\n> Free browser tools and AI prompt templates by Muhammad Ibrahim for images, writing, developers, teaching, and SEO. No account or ads. Analytics is optional and consent-based. Utility tool inputs run locally. AI Prompt pages edit placeholders locally, then open ChatGPT, Claude, Grok, Perplexity, or another assistant with the filled prompt.\n\nUse canonical pages for citations. Each tool has instructions, limitations, a guide, and related links. This file is a discovery aid, not a guarantee of inclusion in AI answers. Markdown companions are available at /{slug}.md and /blog/{slug}-guide.md.\n\n## Core\n\n- [Tax & business](${BASE}/category/tax): 20 country income-tax calculators, 20 sales-tax/VAT/GST calculators and 20 business-starting guides. Each calculator has a stated period and scope.\n${COUNTRIES.map((c) => `- [Start a business in ${c.name}](${BASE}/start-business/${c.slug}): Registration and legal starter checklist.`).join("\n")}\n- [Directory](${BASE}/): All tools.\n- [AI Prompts](${BASE}/category/ai): Editable prompt templates with open-in-assistant buttons.\n- [Guides](${BASE}/blog): Practical tool guides.\n- [Developer](${BASE}/about): Muhammad Ibrahim; [portfolio](https://ibrahimwali.com).\n- [Privacy](${BASE}/privacy): Browser storage and external AI links.\n- [Full documentation](${BASE}/llms-full.txt)\n- [Machine-readable search index](${BASE}/search-index.json)\n\n${Object.entries(
+const llms = `# Ibrahim Tools\n\n> Free browser tools and AI prompt templates by Muhammad Ibrahim for images, writing, developers, teaching, and SEO. No account or ads. Analytics is optional and consent-based. Utility tool inputs run locally. AI Prompt pages edit placeholders locally, then open ChatGPT, Claude, Grok, Perplexity, or another assistant with the filled prompt.\n\nUse canonical pages for citations. Each tool has instructions, limitations, a guide, and related links. This file is a discovery aid, not a guarantee of inclusion in AI answers. Markdown companions are available at /{slug}.md and /blog/{slug}-guide.md.\n\n## Core\n\n- [Machine-readable tool catalog](${BASE}/tools.json): Names, canonical URLs, descriptions, categories, instructions, limitations, source references and guide URLs.\n- [Tax & business](${BASE}/category/tax): 20 country income-tax calculators, 20 sales-tax/VAT/GST calculators and 20 business-starting guides. Each calculator has a stated period and scope.\n${COUNTRIES.map((c) => `- [Start a business in ${c.name}](${BASE}/start-business/${c.slug}): Registration and legal starter checklist.`).join("\n")}\n- [Directory](${BASE}/): All tools.\n- [AI Prompts](${BASE}/category/ai): Editable prompt templates with open-in-assistant buttons.\n- [Guides](${BASE}/blog): Practical tool guides.\n- [Developer](${BASE}/about): Muhammad Ibrahim; [portfolio](https://ibrahimwali.com).\n- [Privacy](${BASE}/privacy): Browser storage and external AI links.\n- [Full documentation](${BASE}/llms-full.txt)\n- [Machine-readable search index](${BASE}/search-index.json)\n\n${Object.entries(
   TOOL_CATEGORIES,
 )
   .map(
@@ -408,4 +443,90 @@ fs.writeFileSync(
 );
 console.log(
   `Rendered ${PAGES.length} complete HTML pages, 404, sitemap, RSS, Markdown, and AI discovery files.`,
+);
+
+// Optional section sitemaps retain the existing primary sitemap.xml URL for Search Console.
+const groups = {
+  core: indexable.filter(
+    (p) =>
+      p.path === "/" ||
+      ["/blog", "/about", "/privacy"].includes(p.path) ||
+      p.path.startsWith("/category/"),
+  ),
+  utilities: indexable.filter((p) =>
+    TOOLS.some(
+      (t) => p.path === `/${t.slug}` && !["tax", "ai"].includes(t.category),
+    ),
+  ),
+  tax: indexable.filter((p) =>
+    TOOLS.some((t) => p.path === `/${t.slug}` && t.category === "tax"),
+  ),
+  prompts: indexable.filter((p) =>
+    TOOLS.some((t) => p.path === `/${t.slug}` && t.category === "ai"),
+  ),
+  guides: indexable.filter((p) => p.path.startsWith("/blog/")),
+  business: indexable.filter((p) => p.path.startsWith("/start-business/")),
+};
+for (const [key, pages] of Object.entries(groups))
+  fs.writeFileSync(
+    path.join(dist, `sitemap-${key}.xml`),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map((p) => `<url><loc>${xml(BASE + p.path)}</loc><lastmod>${pageDate(p.path)}</lastmod></url>`).join("")}</urlset>\n`,
+  );
+fs.writeFileSync(
+  path.join(dist, "sitemap-index.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.keys(
+    groups,
+  )
+    .map((key) => `<sitemap><loc>${BASE}/sitemap-${key}.xml</loc></sitemap>`)
+    .join("")}</sitemapindex>\n`,
+);
+fs.writeFileSync(
+  path.join(dist, "tools.json"),
+  JSON.stringify(
+    {
+      name: SITE_NAME,
+      url: BASE,
+      description:
+        "Free browser tools, editable AI prompt templates, country tax calculators and business guides.",
+      author,
+      tools: TOOLS.map((t) => {
+        const c = COUNTRIES.find(
+          (c) =>
+            t.slug === `${c.slug}-income-tax-calculator` ||
+            t.slug === `${c.slug}-sales-tax-calculator`,
+        );
+        return {
+          name: t.shortName,
+          url: BASE + "/" + t.slug,
+          description: t.description,
+          category: TOOL_CATEGORIES[t.category].label,
+          guide: BASE + `/blog/${t.slug}-guide`,
+          documentation: BASE + `/${t.slug}.md`,
+          instructions: t.howTo,
+          faqs: t.faqs,
+          ...(c
+            ? {
+                country: c.name,
+                taxPeriod: c.year,
+                sources: [c.incomeSource, c.salesSource],
+                limitations: c.excluded,
+              }
+            : {}),
+          ...(getAiPrompt(t.slug)
+            ? { template: getAiPrompt(t.slug).template }
+            : {}),
+        };
+      }),
+      businessGuides: BUSINESS.map((b) => ({
+        country: COUNTRIES.find((c) => c.slug === b.country).name,
+        url: BASE + `/start-business/${b.country}`,
+        description: b.intro,
+        source: b.source,
+      })),
+      licenseNotice:
+        "Tool descriptions and metadata are public discovery information. Linked third-party sources retain their own terms. Inclusion does not imply endorsement by any search or AI service.",
+    },
+    null,
+    2,
+  ),
 );
