@@ -78,6 +78,42 @@ const notes: Record<string, [string, string, string, string]> = {
     "Enter the service fee first. For each tax, choose Percent or Amount. A percent line can charge the service fee or the current taxed total. Service fee keeps 15% of 1,000 at 150 even if another tax is already on the invoice. Current total applies the percent to the running amount after earlier lines. A fixed amount is added as entered. Use Add tax for another line and remove a line you do not need. Hold the grip on a tax line and drag it up or down to change the order. Blank tax rows stay out of the total until you enter a value.",
     "Read the running total after the fee and after every tax before you copy the result. Confirm the rate, whether tax should apply to the fee alone or to the taxed amount, and how your jurisdiction rounds money. This tool rounds each line to two decimal places.",
   ],
+  "quote-calculator": [
+    "Price a quote one item at a time",
+    "A quote is easier to check when every item shows quantity, unit price, any discount, and the total after that line. Start with the first item, then add more items, then add tax. This page drafts the arithmetic. It is not a signed quotation or a tax invoice.",
+    "Enter a quantity and unit price for each item. A percent discount is taken from that line. A fixed discount is subtracted from that line. After the items, add tax as a percent of the quote subtotal or of the current taxed total, or as a fixed charge. Hold the grip to drag an item or tax up or down. Blank rows stay out of the total until you enter values.",
+    "Read the running total after every item and tax before you copy the quote. Confirm unit prices, whether tax belongs on the subtotal or the taxed amount, and how you round money. This tool rounds each line to two decimal places.",
+  ],
+  "markup-margin-calculator": [
+    "Turn cost into a selling price without mixing markup and margin",
+    "Markup and margin answer different questions. Markup is profit divided by cost. Margin is profit divided by selling price. A 25% markup on a cost of 80 produces a price of 100 and a 20% margin. Use this page when you need the price, the profit, and both percentages in one place.",
+    "Enter the cost. Choose Add a markup to add a percent of cost or a fixed amount. Choose Set a target margin to solve price as cost divided by 1 minus the margin. The margin must be less than 100%. An optional discount is applied after that price. The page then shows profit, markup, and margin on the final price.",
+    "Check that the cost is the full cost you mean to recover, including materials or delivery if those belong in the price. A later discount lowers both profit and margin. This calculator does not include tax; use the quote or invoice calculator when tax belongs on top of the selling price.",
+  ],
+  "break-even-calculator": [
+    "Find the sales volume that covers fixed costs",
+    "Break-even is the point where contribution from sales covers fixed costs. Contribution per unit is price minus variable cost. If that contribution is zero or negative, extra sales never recover the fixed costs. This page is a planning helper, not a forecast or a set of accounts.",
+    "Add each fixed cost as its own line, such as rent, software, or insurance. Enter price per unit and variable cost per unit. The calculator divides total fixed costs by contribution and rounds units up so a partial unit still covers the costs. An optional planned volume shows profit or loss at that unit count.",
+    "Check that fixed costs do not change with volume and that variable cost is the cost of one more unit. Rounding up can make break-even revenue slightly higher than fixed costs plus variable costs. Tax, discounts, and mixed products need a separate calculation.",
+  ],
+  "freelance-rate-calculator": [
+    "Set a day rate from income, overhead, and billable time",
+    "A useful freelance rate starts with the yearly amount you need, not with a guessed hourly figure. Add overhead, optionally gross up for a tax buffer, then divide by the days you can actually invoice. This page drafts that rate. It is not payroll, tax advice, or a contract.",
+    "Enter target yearly income. Add overhead lines for tools, insurance, software, or workspace. A tax buffer of 20% means the billed amount is raised so that 80% still covers income plus overhead. Divide by billable days for the day rate, then by hours per day for the hourly rate. Use billable days, not every calendar day.",
+    "Check that billable days exclude sales time, admin, holidays, and unpaid gaps. The tax buffer is a planning percent, not a calculated tax bill. Copy the day rate into the invoice or quote calculator when you price a job.",
+  ],
+  "discount-stack-calculator": [
+    "See the price after every discount, in the order you apply them",
+    "Stacked discounts are easy to misread when one is a percent and another is a fixed amount. A percent applies to the current price after earlier discounts. Order can change the total when a fixed amount sits between percents. This page shows the price after each discount.",
+    "Enter the original price. Add each discount as a percent of the current price or as a fixed amount. Hold the grip to drag a discount up or down. 20% then 50 off 1,000 leaves 750. 50 off then 20% leaves 760. Blank rows stay out of the total until you enter a value.",
+    "Check the order your customer or contract actually uses. A discount cannot take the price below zero. This calculator does not add tax; use the quote or invoice calculator after the discounted price is settled.",
+  ],
+  "payment-schedule-calculator": [
+    "Split an invoice into a deposit and later payments",
+    "A payment schedule is easier to agree when the deposit, any fee, and each installment are visible. Start with the invoice total, take the deposit, then split what remains. This page drafts the numbers. It does not collect money or send reminders.",
+    "Enter the invoice total. Enter a deposit as an amount or a percent of the total. An optional fee percent is charged on the balance after the deposit. Enter the number of installments. The remaining balance is split into equal payments, and leftover cents go on the earliest payments. The running balance after each payment should finish at zero.",
+    "Check that the deposit is not larger than the invoice and that the installment count is a whole number of at least 1. Rounding can make the first payments one cent higher. Confirm due dates, late fees, and tax in your invoicing system before you send the schedule.",
+  ],
 };
 const extraNotes: Record<string, [string, string, string]> = {
   "json-formatter": [

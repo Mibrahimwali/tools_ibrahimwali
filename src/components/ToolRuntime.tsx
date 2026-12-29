@@ -5,6 +5,12 @@ import AiPromptTool from "./tools/AiPromptTool";
 import ImageTool from "./ImageTool";
 import EverydayTool from "./EverydayTool";
 import InvoiceCalculator from "./InvoiceCalculator";
+import QuoteCalculator from "./QuoteCalculator";
+import MarginCalculator from "./MarginCalculator";
+import BreakEvenCalculator from "./BreakEvenCalculator";
+import FreelanceRateCalculator from "./FreelanceRateCalculator";
+import DiscountStackCalculator from "./DiscountStackCalculator";
+import PaymentScheduleCalculator from "./PaymentScheduleCalculator";
 import ExtraTool from "./ExtraTool";
 import AdditionalTool from "./AdditionalTool";
 import { isAiPromptSlug } from "../data/ai-prompts";
@@ -44,5 +50,12 @@ export default function ToolRuntime({ slug }: { slug: string }) {
   )
     return <EverydayTool slug={slug} />;
   if (slug === "invoice-calculator") return <InvoiceCalculator />;
+  if (slug === "quote-calculator") return <QuoteCalculator />;
+  if (slug === "markup-margin-calculator") return <MarginCalculator />;
+  if (slug === "break-even-calculator") return <BreakEvenCalculator />;
+  if (slug === "freelance-rate-calculator") return <FreelanceRateCalculator />;
+  if (slug === "discount-stack-calculator") return <DiscountStackCalculator />;
+  if (slug === "payment-schedule-calculator")
+    return <PaymentScheduleCalculator />;
   return <ExtraTool slug={slug} />;
 }

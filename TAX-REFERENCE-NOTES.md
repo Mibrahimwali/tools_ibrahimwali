@@ -110,7 +110,7 @@ Additional legal portals are centralized in src/data/legal-resources.ts and link
 
 - Numerical regression fixtures cover all 20 countries, official French/Japanese examples, progressive boundaries, German formula rounding, Indian marginal relief, South African rebate and sales-tax round trips.
 - Browser checks cover every country set, six widths (375, 390, 430, 768, 1024 and 1440), inputs, monthly views, custom rates, checklists, source content without JavaScript and workspace privacy masks.
-- Build checks validate all 371 rendered routes, canonical tags, headings, structured-data parsing and internal references. There are 170 tools in the complete site catalog.
+- Build checks validate all 385 rendered routes, canonical tags, headings, structured-data parsing and internal references. There are 176 tools in the complete site catalog.
 - npm run check:tax:sources is a manual network health check, not part of the offline build. It writes .qa/tax-source-health.json. Some government hosts restrict automated requests, require browser access or time out; do not replace an authoritative link merely because a bot request is blocked. A successful HTTP response also does not establish that a rule is current.
 - Re-check the official schedule, legal effect and period before modifying a year. Update source titles/URLs, assumptions, supported adjustments, fixtures and review date together. Never infer enacted rates from a budget proposal or carry a temporary rebate into another year.
 - Sitemap, structured-data dates, RSS, Markdown companions and llms files are generated. Do not hand-edit dist. AI discovery files do not guarantee citation or indexing.

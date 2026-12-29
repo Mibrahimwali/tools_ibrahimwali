@@ -15,7 +15,7 @@
     <a href="https://ibrahimwali.com">Meet the developer</a>
   </p>
 
-  <p><strong>170 tools · 98 AI prompts · 20 countries · Practical guides · No signup · Local processing</strong></p>
+  <p><strong>176 tools · 98 AI prompts · 20 countries · Practical guides · No signup · Local processing</strong></p>
 </div>
 
 ![Ibrahim Tools — Less busywork. More building. Free tools for images, text, code, and SEO.](public/og-image.png)
@@ -108,11 +108,17 @@ Browse the full set at **[AI Prompts](https://tools.ibrahimwali.com/category/ai)
 - **[XML Sitemap Generator](https://tools.ibrahimwali.com/sitemap-generator)** — Build an escaped XML sitemap from a list of absolute page URLs. [Read the guide](https://tools.ibrahimwali.com/blog/sitemap-generator-guide).
 - **[UTM Campaign URL Builder](https://tools.ibrahimwali.com/utm-builder)** — Create consistent campaign links without losing existing URL parameters. [Read the guide](https://tools.ibrahimwali.com/blog/utm-builder-guide).
 
-### Calculators (4)
+### Calculators (10)
 
 - **[Age Calculator](https://tools.ibrahimwali.com/age-calculator)** — Calculate exact age in years, months, and days from a date of birth. [Read the guide](https://tools.ibrahimwali.com/blog/age-calculator-guide).
 - **[Percentage Calculator](https://tools.ibrahimwali.com/percentage-calculator)** — Find percentages, discounts, increases, and “what percent of” in seconds. [Read the guide](https://tools.ibrahimwali.com/blog/percentage-calculator-guide).
 - **[Invoice Calculator](https://tools.ibrahimwali.com/invoice-calculator)** — Add a service fee and multiple percent or fixed taxes, and see the running total after every line. [Read the guide](https://tools.ibrahimwali.com/blog/invoice-calculator-guide).
+- **[Quote Calculator](https://tools.ibrahimwali.com/quote-calculator)** — Price a quote from quantity, unit price, discounts, and taxes, with a running total after every line. [Read the guide](https://tools.ibrahimwali.com/blog/quote-calculator-guide).
+- **[Markup and Margin Calculator](https://tools.ibrahimwali.com/markup-margin-calculator)** — Turn cost into a selling price with markup or a target margin. [Read the guide](https://tools.ibrahimwali.com/blog/markup-margin-calculator-guide).
+- **[Break-even Calculator](https://tools.ibrahimwali.com/break-even-calculator)** — See how many units you need to sell to cover fixed costs. [Read the guide](https://tools.ibrahimwali.com/blog/break-even-calculator-guide).
+- **[Freelance Rate Calculator](https://tools.ibrahimwali.com/freelance-rate-calculator)** — Turn income, overhead, and billable time into a day rate and hourly rate. [Read the guide](https://tools.ibrahimwali.com/blog/freelance-rate-calculator-guide).
+- **[Discount Stack Calculator](https://tools.ibrahimwali.com/discount-stack-calculator)** — Apply several discounts in order and see the price after each one. [Read the guide](https://tools.ibrahimwali.com/blog/discount-stack-calculator-guide).
+- **[Payment Schedule Calculator](https://tools.ibrahimwali.com/payment-schedule-calculator)** — Split an invoice into a deposit and installments. [Read the guide](https://tools.ibrahimwali.com/blog/payment-schedule-calculator-guide).
 - **[Aspect Ratio Calculator](https://tools.ibrahimwali.com/aspect-ratio-calculator)** — Simplify an image aspect ratio and calculate proportional dimensions. [Read the guide](https://tools.ibrahimwali.com/blog/aspect-ratio-calculator-guide).
 
 ### Generators (2)

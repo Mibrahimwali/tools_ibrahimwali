@@ -71,7 +71,8 @@ export const TOOL_CATEGORIES: Record<
   },
   calculator: {
     label: "Calculators",
-    blurb: "Fast answers for everyday number questions.",
+    blurb:
+      "Invoice, quote, margin, break-even, rate, discount, and payment calculators, plus everyday number tools.",
   },
 };
 
@@ -447,9 +448,9 @@ const ORIGINAL_TOOLS: ToolDefinition[] = [
     icon: "Percent",
     related: [
       "invoice-calculator",
+      "discount-stack-calculator",
+      "markup-margin-calculator",
       "age-calculator",
-      "word-counter",
-      "character-counter",
     ],
     howTo: [
       "Pick a calculation mode (percent of, change, or reverse).",
@@ -484,10 +485,10 @@ const ORIGINAL_TOOLS: ToolDefinition[] = [
     category: "calculator",
     icon: "Receipt",
     related: [
+      "quote-calculator",
+      "payment-schedule-calculator",
       "percentage-calculator",
-      "age-calculator",
-      "word-counter",
-      "qr-code-generator",
+      "freelance-rate-calculator",
     ],
     howTo: [
       "Enter the service fee.",
@@ -516,6 +517,280 @@ const ORIGINAL_TOOLS: ToolDefinition[] = [
       "Running total after every line",
       "Percent or fixed tax lines",
       "Add and remove taxes",
+    ],
+  },
+  {
+    slug: "quote-calculator",
+    name: "Quote Calculator",
+    shortName: "Quote Calculator",
+    tagline:
+      "Price a quote from quantity, unit price, discounts, and taxes, with a running total after every line.",
+    description:
+      "Free quote calculator for line items, quantity, unit price, discounts, and taxes. See the amount after every item and copy the quote total.",
+    keywords:
+      "quote calculator, estimate calculator, quotation calculator, line item quote, quantity times price, quote with tax",
+    category: "calculator",
+    icon: "ClipboardList",
+    related: [
+      "invoice-calculator",
+      "discount-stack-calculator",
+      "markup-margin-calculator",
+      "payment-schedule-calculator",
+    ],
+    howTo: [
+      "Add each item with a quantity and unit price.",
+      "Apply a percent or amount discount on a line if needed.",
+      "Add taxes as a percent of the quote subtotal or of the current taxed total.",
+      "Read the running total after every item and tax, then copy the quote total.",
+    ],
+    faqs: [
+      {
+        question: "How is each quote line calculated?",
+        answer:
+          "Each line is quantity times unit price. A percent discount is taken from that line amount. A fixed discount is subtracted from that line. A line stays out of the total until both quantity and unit price are entered.",
+      },
+      {
+        question: "Can tax apply to the quote subtotal or the taxed amount?",
+        answer:
+          "Yes. Quote subtotal keeps 15% of 1,000 at 150 even if another tax was already added. Current total charges the percent on the amount after earlier taxes.",
+      },
+      {
+        question: "Is this a formal quotation document?",
+        answer:
+          "No. This is a local arithmetic helper for drafting a quote. Confirm prices, tax, and rounding before you send a quote to a client.",
+      },
+    ],
+    benefits: [
+      "Running total after every line",
+      "Quantity, price, and discount",
+      "Percent or fixed taxes",
+    ],
+  },
+  {
+    slug: "markup-margin-calculator",
+    name: "Markup and Margin Calculator",
+    shortName: "Markup & Margin Calculator",
+    tagline:
+      "Turn cost into a selling price with markup or a target margin, then see profit after any discount.",
+    description:
+      "Free markup and margin calculator. Add a markup or set a target margin, apply an optional discount, and see selling price, profit, markup, and margin.",
+    keywords:
+      "markup calculator, margin calculator, selling price calculator, profit margin, cost plus markup, target margin",
+    category: "calculator",
+    icon: "TrendingUp",
+    related: [
+      "break-even-calculator",
+      "quote-calculator",
+      "discount-stack-calculator",
+      "percentage-calculator",
+    ],
+    howTo: [
+      "Enter the cost.",
+      "Choose Add a markup or Set a target margin.",
+      "Optionally apply a percent or amount discount.",
+      "Read selling price, profit, markup, and margin, then copy the result.",
+    ],
+    faqs: [
+      {
+        question: "What is the difference between markup and margin?",
+        answer:
+          "Markup is profit divided by cost. Margin is profit divided by selling price. A 25% markup on a cost of 80 gives a price of 100 and a 20% margin.",
+      },
+      {
+        question: "How is a target margin converted to a price?",
+        answer:
+          "Price equals cost divided by 1 minus the margin. A 20% margin on a cost of 80 is 80 ÷ 0.80 = 100. The margin must be less than 100%.",
+      },
+      {
+        question: "When is the discount applied?",
+        answer:
+          "The discount is applied after the marked-up or target-margin price. Profit, markup, and margin then use the discounted price.",
+      },
+    ],
+    benefits: ["Markup or target margin", "Profit after discount", "Live price steps"],
+  },
+  {
+    slug: "break-even-calculator",
+    name: "Break-even Calculator",
+    shortName: "Break-even Calculator",
+    tagline:
+      "Add fixed costs, price, and variable cost to see how many units you need to sell to break even.",
+    description:
+      "Free break-even calculator for fixed costs, unit price, and variable cost. See contribution, units to break even, revenue, and profit at a planned volume.",
+    keywords:
+      "break even calculator, break-even point, contribution margin, fixed costs, units to break even, sales volume",
+    category: "calculator",
+    icon: "Scale",
+    related: [
+      "markup-margin-calculator",
+      "freelance-rate-calculator",
+      "quote-calculator",
+      "percentage-calculator",
+    ],
+    howTo: [
+      "Add each fixed cost as its own line.",
+      "Enter the price per unit and the variable cost per unit.",
+      "Optionally enter a planned sales volume.",
+      "Read contribution, units to break even, and profit at that volume.",
+    ],
+    faqs: [
+      {
+        question: "How is the break-even point calculated?",
+        answer:
+          "Contribution per unit is price minus variable cost. Break-even units equal total fixed costs divided by that contribution, then rounded up to a whole unit.",
+      },
+      {
+        question: "What if price is not higher than variable cost?",
+        answer:
+          "The business cannot break even. Each extra unit would not cover its own variable cost, so fixed costs would never be recovered.",
+      },
+      {
+        question: "What does planned sales volume show?",
+        answer:
+          "It shows profit or loss at that unit count: volume times contribution, minus fixed costs. It does not change the break-even point.",
+      },
+    ],
+    benefits: [
+      "Multiple fixed-cost lines",
+      "Units and revenue to break even",
+      "Profit at a planned volume",
+    ],
+  },
+  {
+    slug: "freelance-rate-calculator",
+    name: "Freelance Rate Calculator",
+    shortName: "Freelance Rate Calculator",
+    tagline:
+      "Turn target income, overhead, a tax buffer, and billable time into a day rate and hourly rate.",
+    description:
+      "Free freelance rate calculator. Add yearly overhead, an optional tax buffer, billable days, and hours per day to get a day rate and hourly rate.",
+    keywords:
+      "freelance rate calculator, day rate calculator, hourly rate calculator, billable hours, consulting rate, contractor rate",
+    category: "calculator",
+    icon: "Briefcase",
+    related: [
+      "invoice-calculator",
+      "quote-calculator",
+      "break-even-calculator",
+      "markup-margin-calculator",
+    ],
+    howTo: [
+      "Enter the yearly income you want to keep.",
+      "Add overhead lines such as tools, insurance, or software.",
+      "Optionally add a tax buffer percent, then enter billable days and hours per day.",
+      "Read the day rate and hourly rate, then copy the result into a quote or invoice.",
+    ],
+    faqs: [
+      {
+        question: "How is the day rate calculated?",
+        answer:
+          "Target income plus overhead is increased by the tax buffer if you enter one, then divided by billable days. The hourly rate divides that day rate by hours per day.",
+      },
+      {
+        question: "What does the tax buffer do?",
+        answer:
+          "If you set aside 20% of receipts, the calculator bills enough so that 80% still covers income plus overhead. The buffer must be less than 100%.",
+      },
+      {
+        question: "Should I use calendar days or billable days?",
+        answer:
+          "Use billable days: the days you expect to invoice. Weekends, holidays, sales time, and admin days should stay out of that count.",
+      },
+    ],
+    benefits: ["Day rate and hourly rate", "Overhead lines", "Optional tax buffer"],
+  },
+  {
+    slug: "discount-stack-calculator",
+    name: "Discount Stack Calculator",
+    shortName: "Discount Stack Calculator",
+    tagline:
+      "Apply several percent or amount discounts in order and see the price after every discount.",
+    description:
+      "Free discount stack calculator. Add percent or fixed discounts, drag to change the order, and see the running price after each discount.",
+    keywords:
+      "discount calculator, stacked discounts, multiple discounts, percent off, coupon calculator, trade discount",
+    category: "calculator",
+    icon: "BadgePercent",
+    related: [
+      "percentage-calculator",
+      "quote-calculator",
+      "markup-margin-calculator",
+      "invoice-calculator",
+    ],
+    howTo: [
+      "Enter the original price.",
+      "Add each discount as a percent or a fixed amount.",
+      "Hold the grip to drag a discount up or down when order matters.",
+      "Read the price after every discount, then copy the final price.",
+    ],
+    faqs: [
+      {
+        question: "Does discount order change the total?",
+        answer:
+          "It can. A percent applies to the current price after earlier discounts. 20% then 50 off 1,000 leaves 750. 50 off then 20% leaves 760.",
+      },
+      {
+        question: "Can I mix percent discounts and fixed amounts?",
+        answer:
+          "Yes. Each discount line can be a percent of the current price or a fixed amount. Blank lines stay out of the total.",
+      },
+      {
+        question: "How is this different from the percentage calculator?",
+        answer:
+          "The percentage calculator solves one percent at a time. This page stacks several discounts and shows the price after each one.",
+      },
+    ],
+    benefits: [
+      "Running price after every discount",
+      "Percent or fixed discounts",
+      "Drag to change order",
+    ],
+  },
+  {
+    slug: "payment-schedule-calculator",
+    name: "Payment Schedule Calculator",
+    shortName: "Payment Schedule Calculator",
+    tagline:
+      "Split an invoice into a deposit and installments, with an optional fee on the remaining balance.",
+    description:
+      "Free payment schedule calculator. Enter an invoice total, deposit, number of installments, and optional fee to see each payment and the remaining balance.",
+    keywords:
+      "payment schedule calculator, installment calculator, deposit calculator, payment plan, split invoice, remaining balance",
+    category: "calculator",
+    icon: "CalendarClock",
+    related: [
+      "invoice-calculator",
+      "quote-calculator",
+      "percentage-calculator",
+      "freelance-rate-calculator",
+    ],
+    howTo: [
+      "Enter the invoice total.",
+      "Enter a deposit as an amount or a percent.",
+      "Optionally add a fee percent on the remaining balance.",
+      "Enter the number of installments and read each payment.",
+    ],
+    faqs: [
+      {
+        question: "How are installments split?",
+        answer:
+          "The deposit comes off first. Any fee is added to the remaining balance, then that balance is split into equal payments. Leftover cents go on the earliest payments.",
+      },
+      {
+        question: "Can the deposit be a percent of the invoice?",
+        answer:
+          "Yes. Choose Amount or Percent. A 20% deposit on 1,200 is 240, leaving 960 before any fee or installments.",
+      },
+      {
+        question: "Does this collect payments or send reminders?",
+        answer:
+          "No. This only drafts the schedule. Use your invoicing or accounting system to collect payments and send reminders.",
+      },
+    ],
+    benefits: [
+      "Deposit then installments",
+      "Optional fee on the balance",
+      "Remaining balance after every payment",
     ],
   },
 ];

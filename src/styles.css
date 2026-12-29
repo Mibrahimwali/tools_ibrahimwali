@@ -899,6 +899,33 @@ img {
   display: grid;
   gap: 14px;
 }
+.quote-line-grid {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1.2fr) minmax(0, 0.7fr) minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 0.8fr) 44px;
+  gap: 10px;
+  align-items: end;
+}
+.quote-line-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 0;
+}
+.quote-line-grid input,
+.quote-line-grid select {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 6px;
+  padding: 12px;
+  min-height: 44px;
+  width: 100%;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 400;
+}
 .invoice-tax {
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -2024,8 +2051,12 @@ img {
   .form-grid {
     grid-template-columns: 1fr;
   }
-  .invoice-tax-grid {
+  .invoice-tax-grid,
+  .quote-line-grid {
     grid-template-columns: 44px 1fr 44px;
+  }
+  .quote-line-grid label {
+    grid-column: 2;
   }
   .invoice-tax-grid label {
     grid-column: 2;
