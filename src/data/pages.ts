@@ -3,7 +3,7 @@ import { GUIDES } from "./guides";
 import { AI_PROMPT_TOOLS } from "./ai-prompts";
 import { REVIEWED } from "./countries";
 import { BUSINESS_PAGES } from "./business";
-export const CONTENT_DATE = "2026-12-10";
+export const CONTENT_DATE = "2026-12-29";
 const toolCount = TOOLS.length;
 const aiCount = AI_PROMPT_TOOLS.length;
 export const PAGES = [

@@ -209,6 +209,27 @@ try {
   await expect(page.locator(".metrics")).toHaveText("25Years0Months0Days");
   await open("percentage-calculator");
   await expect(page.locator(".big-result")).toHaveText("30");
+  await open("invoice-calculator");
+  await page.getByLabel("Service fee").fill("1000");
+  await page.getByLabel("Percent", { exact: true }).fill("15");
+  await expect(page.locator(".big-result")).toHaveText("1,150.00");
+  await page.getByRole("button", { name: "Add tax", exact: true }).click();
+  await page.getByLabel("Type").nth(1).selectOption("amount");
+  await page.getByLabel("Amount", { exact: true }).fill("25");
+  await expect(page.locator(".big-result")).toHaveText("1,175.00");
+  await expect(page.getByText("Running total: 1,175.00")).toBeVisible();
+  await page.getByLabel("Type").nth(1).selectOption("percent");
+  await page.getByLabel("Percent", { exact: true }).nth(1).fill("10");
+  await page.getByLabel("Charge on").nth(1).selectOption("running");
+  await expect(page.locator(".big-result")).toHaveText("1,265.00");
+  await page.getByRole("button", { name: "Hold to move tax 2" }).focus();
+  await page.keyboard.press("ArrowUp");
+  await expect(page.getByLabel("Percent", { exact: true }).first()).toHaveValue(
+    "10",
+  );
+  await expect(page.locator(".big-result")).toHaveText("1,250.00");
+  await page.getByRole("button", { name: "Remove tax 1", exact: true }).click();
+  await expect(page.locator(".big-result")).toHaveText("1,150.00");
   await open("qr-code-generator");
   await expect(page.getByAltText("Generated QR code")).toBeVisible();
   // Generate a tiny PNG locally; test all five image operations without a network upload.

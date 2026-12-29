@@ -15,7 +15,7 @@
     <a href="https://ibrahimwali.com">Meet the developer</a>
   </p>
 
-  <p><strong>169 tools · 98 AI prompts · 20 countries · Practical guides · No signup · Local processing</strong></p>
+  <p><strong>170 tools · 98 AI prompts · 20 countries · Practical guides · No signup · Local processing</strong></p>
 </div>
 
 ![Ibrahim Tools — Less busywork. More building. Free tools for images, text, code, and SEO.](public/og-image.png)
@@ -108,10 +108,11 @@ Browse the full set at **[AI Prompts](https://tools.ibrahimwali.com/category/ai)
 - **[XML Sitemap Generator](https://tools.ibrahimwali.com/sitemap-generator)** — Build an escaped XML sitemap from a list of absolute page URLs. [Read the guide](https://tools.ibrahimwali.com/blog/sitemap-generator-guide).
 - **[UTM Campaign URL Builder](https://tools.ibrahimwali.com/utm-builder)** — Create consistent campaign links without losing existing URL parameters. [Read the guide](https://tools.ibrahimwali.com/blog/utm-builder-guide).
 
-### Calculators (3)
+### Calculators (4)
 
 - **[Age Calculator](https://tools.ibrahimwali.com/age-calculator)** — Calculate exact age in years, months, and days from a date of birth. [Read the guide](https://tools.ibrahimwali.com/blog/age-calculator-guide).
 - **[Percentage Calculator](https://tools.ibrahimwali.com/percentage-calculator)** — Find percentages, discounts, increases, and “what percent of” in seconds. [Read the guide](https://tools.ibrahimwali.com/blog/percentage-calculator-guide).
+- **[Invoice Calculator](https://tools.ibrahimwali.com/invoice-calculator)** — Add a service fee and multiple percent or fixed taxes, and see the running total after every line. [Read the guide](https://tools.ibrahimwali.com/blog/invoice-calculator-guide).
 - **[Aspect Ratio Calculator](https://tools.ibrahimwali.com/aspect-ratio-calculator)** — Simplify an image aspect ratio and calculate proportional dimensions. [Read the guide](https://tools.ibrahimwali.com/blog/aspect-ratio-calculator-guide).
 
 ### Generators (2)

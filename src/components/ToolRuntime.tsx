@@ -4,6 +4,7 @@ import QrCodeGeneratorTool from "./tools/QrCodeGeneratorTool";
 import AiPromptTool from "./tools/AiPromptTool";
 import ImageTool from "./ImageTool";
 import EverydayTool from "./EverydayTool";
+import InvoiceCalculator from "./InvoiceCalculator";
 import ExtraTool from "./ExtraTool";
 import AdditionalTool from "./AdditionalTool";
 import { isAiPromptSlug } from "../data/ai-prompts";
@@ -42,5 +43,6 @@ export default function ToolRuntime({ slug }: { slug: string }) {
     ].includes(slug)
   )
     return <EverydayTool slug={slug} />;
+  if (slug === "invoice-calculator") return <InvoiceCalculator />;
   return <ExtraTool slug={slug} />;
 }

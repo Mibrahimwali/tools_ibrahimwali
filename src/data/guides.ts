@@ -72,6 +72,12 @@ const notes: Record<string, [string, string, string, string]> = {
     "Percentage change uses the old value as its base: (new − old) ÷ old × 100. Moving from 100 to 120 is a 20% increase; returning from 120 to 100 is about a 16.67% decrease. Changes from a zero base are undefined, so this tool does not manufacture a result for that case.",
     "For discounts, calculate the discount amount and subtract it from the original price. Be careful when comparing percentages with percentage points: a rate moving from 4% to 5% rises by one percentage point but by 25% relative to its starting value. Results use floating-point arithmetic and are not an accounting ledger.",
   ],
+  "invoice-calculator": [
+    "Build an invoice total one line at a time",
+    "Invoice math is easier to check when every tax or charge shows the amount it adds and the total after that step. Start with the service fee, then add VAT, GST, sales tax, or a fixed charge as its own line. This page is a drafting calculator, not a filed tax return or a legal invoice.",
+    "Enter the service fee first. For each tax, choose Percent or Amount. A percent line can charge the service fee or the current taxed total. Service fee keeps 15% of 1,000 at 150 even if another tax is already on the invoice. Current total applies the percent to the running amount after earlier lines. A fixed amount is added as entered. Use Add tax for another line and remove a line you do not need. Hold the grip on a tax line and drag it up or down to change the order. Blank tax rows stay out of the total until you enter a value.",
+    "Read the running total after the fee and after every tax before you copy the result. Confirm the rate, whether tax should apply to the fee alone or to the taxed amount, and how your jurisdiction rounds money. This tool rounds each line to two decimal places.",
+  ],
 };
 const extraNotes: Record<string, [string, string, string]> = {
   "json-formatter": [

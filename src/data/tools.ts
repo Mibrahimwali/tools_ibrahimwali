@@ -446,10 +446,10 @@ const ORIGINAL_TOOLS: ToolDefinition[] = [
     category: "calculator",
     icon: "Percent",
     related: [
+      "invoice-calculator",
       "age-calculator",
       "word-counter",
       "character-counter",
-      "image-compressor",
     ],
     howTo: [
       "Pick a calculation mode (percent of, change, or reverse).",
@@ -470,6 +470,53 @@ const ORIGINAL_TOOLS: ToolDefinition[] = [
       },
     ],
     benefits: ["Multiple modes", "Discount & tip friendly", "Instant results"],
+  },
+  {
+    slug: "invoice-calculator",
+    name: "Invoice Calculator",
+    shortName: "Invoice Calculator",
+    tagline:
+      "Add a service fee and multiple taxes, and see the running total after every line.",
+    description:
+      "Free invoice calculator for service fees, percent taxes, and fixed charges. Add or remove tax lines, watch the amount after each step, and copy the final total.",
+    keywords:
+      "invoice calculator, tax calculator, service fee calculator, VAT invoice, add tax to invoice, running total, billing calculator",
+    category: "calculator",
+    icon: "Receipt",
+    related: [
+      "percentage-calculator",
+      "age-calculator",
+      "word-counter",
+      "qr-code-generator",
+    ],
+    howTo: [
+      "Enter the service fee.",
+      "Add each tax as a percent or a fixed amount. For a percent, choose the service fee or the current taxed total.",
+      "Use Add tax for another line, or remove a line you do not need. Hold the grip to drag a tax up or down.",
+      "Read the running total after every step, then copy the invoice total.",
+    ],
+    faqs: [
+      {
+        question: "Are percent taxes calculated on the service fee or on the running total?",
+        answer:
+          "You choose that on each percent line. Service fee keeps 15% of 1,000 at 150, even if another tax was already added. Current total charges the percent on the taxed amount so far. Fixed amounts are added as entered.",
+      },
+      {
+        question: "Can I mix percent taxes and fixed amounts?",
+        answer:
+          "Yes. Each tax line can be a percent or a fixed amount. Use Add tax to include more lines, hold the grip to drag a line up or down, and remove any line you no longer need.",
+      },
+      {
+        question: "Does this replace an official tax invoice?",
+        answer:
+          "No. This is a local arithmetic helper for drafting totals. Confirm rates, rounding, and invoice rules with your accountant or tax authority before you bill a client.",
+      },
+    ],
+    benefits: [
+      "Running total after every line",
+      "Percent or fixed tax lines",
+      "Add and remove taxes",
+    ],
   },
 ];
 
